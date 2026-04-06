@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Smart CV Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard</h1>
+
+        <div class="card">
+            <h2>Novo currículo</h2>
+            <form method="POST" action="/dashboard">
+                <label>Título</label>
+                <input type="text" name="titulo" required>
+
+                <label>Conteúdo do currículo</label>
+                <textarea name="conteudo" rows="10" required></textarea>
+
+                <button type="submit" class="btn">Enviar para análise</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Seus currículos</h2>
+
+            {% if curriculos %}
+                <ul>
+                    {% for curriculo in curriculos %}
+                        <li>
+                            <strong>{{ curriculo.titulo }}</strong>
+                            - Score: {{ curriculo.score }}
+                            <a class="link-inline" href="/resultado/{{ curriculo.id }}">Ver resultado</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nenhum currículo cadastrado ainda.</p>
+            {% endif %}
+        </div>
+
+        {% if erro %}
+            <p class="erro">{{ erro }}</p>
+        {% endif %}
+
+        <a class="link" href="/">Sair</a>
+    </div>
+</body>
+</html>

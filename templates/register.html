@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - Smart CV Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastro</h1>
+
+        <div class="card">
+            <form method="POST" action="/register-page">
+                <label>Usuário</label>
+                <input type="text" name="username" required>
+
+                <label>Senha</label>
+                <input type="password" name="password" required>
+
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+
+            {% if erro %}
+                <p class="erro">{{ erro }}</p>
+            {% endif %}
+
+            {% if sucesso %}
+                <p class="sucesso">{{ sucesso }}</p>
+            {% endif %}
+        </div>
+
+        <a class="link" href="/">Voltar</a>
+    </div>
+</body>
+</html>
