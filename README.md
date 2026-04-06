@@ -1,6 +1,12 @@
 # Smart CV Analyzer
 
-Sistema web para análise inteligente de currículos, desenvolvido com Python e Flask, com foco em backend, autenticação, banco de dados SQLite e interface funcional para demonstração.
+Aplicação web desenvolvida com Python e Flask para análise inteligente de currículos, com autenticação JWT, persistência em SQLite e interface funcional para demonstração do fluxo completo.
+
+## Visão geral
+
+O sistema permite que usuários cadastrem currículos em texto, armazenem essas informações em banco de dados e recebam uma análise automática com score, habilidades identificadas, pontos fortes e melhorias sugeridas.
+
+Este projeto foi desenvolvido com foco em backend, organização em camadas e aplicação de inteligência em um problema real de mercado.
 
 ## Funcionalidades
 
